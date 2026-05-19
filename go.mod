@@ -1,4 +1,4 @@
-module github.com/tolik-tachyon/AP2_Final/user-service
+module github.com/tolik-tachyon/AP2_Final
 
 go 1.25.5
 
