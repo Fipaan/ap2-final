@@ -1,0 +1,98 @@
+syntax = "proto3";
+
+package userpb;
+
+option go_package = "github.com/tolik-tachyon/AP2_Final/user-service/proto/userpb";
+
+// ── Messages ──────────────────────────────────────────────────────────────────
+
+message User {
+  string id         = 1;
+  string username   = 2;
+  string email      = 3;
+  bool   is_verified = 4;
+  string created_at = 5;
+}
+
+message LoginSession {
+  string id         = 1;
+  string user_id    = 2;
+  string token      = 3;
+  string expires_at = 4;
+}
+
+// ── Auth RPCs ─────────────────────────────────────────────────────────────────
+
+message RegisterRequest {
+  string email    = 1;
+  string username = 2;
+  string password = 3;
+}
+message RegisterResponse { string message = 1; }
+
+message VerifyEmailRequest  { string token = 1; }
+message VerifyEmailResponse { string message = 1; }
+
+message LoginRequest {
+  string email    = 1;
+  string password = 2;
+}
+message LoginResponse { LoginSession session = 1; }
+
+message LogoutRequest  { string token = 1; }
+message LogoutResponse { string message = 1; }
+
+message ValidateTokenRequest  { string token = 1; }
+message ValidateTokenResponse { User user = 1; }
+
+// ── User RPCs ─────────────────────────────────────────────────────────────────
+
+message GetUserRequest    { string id = 1; }
+message GetUserResponse   { User user = 1; }
+
+message UpdateUserRequest {
+  string id       = 1;
+  string username = 2;
+  string email    = 3;
+}
+message UpdateUserResponse { User user = 1; }
+
+message DeleteUserRequest  { string id = 1; }
+message DeleteUserResponse { string message = 1; }
+
+message ListUsersRequest {
+  int32 limit  = 1;
+  int32 offset = 2;
+}
+message ListUsersResponse { repeated User users = 1; }
+
+message GetUserByUsernameRequest  { string username = 1; }
+message GetUserByUsernameResponse { User user = 1; }
+
+message GetUserByEmailRequest  { string email = 1; }
+message GetUserByEmailResponse { User user = 1; }
+
+message ResendVerificationRequest  { string email = 1; }
+message ResendVerificationResponse { string message = 1; }
+
+// ── Service ───────────────────────────────────────────────────────────────────
+
+service UserService {
+  // Auth
+  rpc Register      (RegisterRequest)      returns (RegisterResponse);
+  rpc VerifyEmail   (VerifyEmailRequest)   returns (VerifyEmailResponse);
+  rpc Login         (LoginRequest)         returns (LoginResponse);
+  rpc Logout        (LogoutRequest)        returns (LogoutResponse);
+  rpc ValidateToken (ValidateTokenRequest) returns (ValidateTokenResponse);
+
+  // User CRUD
+  rpc GetUser    (GetUserRequest)    returns (GetUserResponse);
+  rpc UpdateUser (UpdateUserRequest) returns (UpdateUserResponse);
+  rpc DeleteUser (DeleteUserRequest) returns (DeleteUserResponse);
+  rpc ListUsers  (ListUsersRequest)  returns (ListUsersResponse);
+
+  // Specific
+  rpc GetUserByUsername (GetUserByUsernameRequest) returns (GetUserByUsernameResponse);
+  rpc GetUserByEmail    (GetUserByEmailRequest)    returns (GetUserByEmailResponse);
+  rpc ResendVerification (ResendVerificationRequest) returns (ResendVerificationResponse);
+}
