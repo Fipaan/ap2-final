@@ -1,0 +1,106 @@
+syntax = "proto3";
+
+package adminpb;
+
+option go_package = "github.com/tolik-tachyon/AP2_Final/admin-service/proto/adminpb";
+
+// ── Messages ──────────────────────────────────────────────────────────────────
+
+message Admin {
+  string id         = 1;
+  string username   = 2;
+  string email      = 3;
+  string created_at = 4;
+}
+
+message LoginSession {
+  string id         = 1;
+  string admin_id   = 2;
+  string token      = 3;
+  string expires_at = 4;
+}
+
+message FandomApproval {
+  string id         = 1;
+  string fandom_id  = 2;
+  string admin_id   = 3;
+  bool   approved   = 4;
+  string created_at = 5;
+}
+
+message ModerationAction {
+  string id          = 1;
+  string admin_id    = 2;
+  string target_type = 3;
+  string target_id   = 4;
+  string reason      = 5;
+  string created_at  = 6;
+}
+
+// ── Auth RPCs ─────────────────────────────────────────────────────────────────
+
+message LoginRequest  { string email = 1; string password = 2; }
+message LoginResponse { LoginSession session = 1; }
+
+message LogoutRequest  { string token = 1; }
+message LogoutResponse { string message = 1; }
+
+message ValidateTokenRequest  { string token = 1; }
+message ValidateTokenResponse { Admin admin = 1; }
+
+// ── Admin RPCs ────────────────────────────────────────────────────────────────
+
+message CreateAdminRequest  { string email = 1; string username = 2; string password = 3; }
+message CreateAdminResponse { Admin admin = 1; }
+
+message GetAdminRequest  { string id = 1; }
+message GetAdminResponse { Admin admin = 1; }
+
+message ListAdminsRequest  { int32 limit = 1; int32 offset = 2; }
+message ListAdminsResponse { repeated Admin admins = 1; }
+
+// ── Fandom Approval RPCs ──────────────────────────────────────────────────────
+
+message ApproveFandomRequest  { string fandom_id = 1; string admin_id = 2; }
+message ApproveFandomResponse { string message = 1; }
+
+message RejectFandomRequest   { string fandom_id = 1; string admin_id = 2; }
+message RejectFandomResponse  { string message = 1; }
+
+message ListApprovalsRequest  { int32 limit = 1; int32 offset = 2; }
+message ListApprovalsResponse { repeated FandomApproval approvals = 1; }
+
+// ── Moderation RPCs ───────────────────────────────────────────────────────────
+
+message DeleteUserRequest    { string admin_id = 1; string user_id = 2; string reason = 3; }
+message DeleteUserResponse   { string message = 1; }
+
+message DeleteMessageRequest  { string admin_id = 1; string message_id = 2; string reason = 3; }
+message DeleteMessageResponse { string message = 1; }
+
+message ListActionsRequest  { int32 limit = 1; int32 offset = 2; }
+message ListActionsResponse { repeated ModerationAction actions = 1; }
+
+// ── Service ───────────────────────────────────────────────────────────────────
+
+service AdminService {
+  // Auth
+  rpc Login         (LoginRequest)         returns (LoginResponse);
+  rpc Logout        (LogoutRequest)        returns (LogoutResponse);
+  rpc ValidateToken (ValidateTokenRequest) returns (ValidateTokenResponse);
+
+  // Admin CRUD
+  rpc CreateAdmin (CreateAdminRequest) returns (CreateAdminResponse);
+  rpc GetAdmin    (GetAdminRequest)    returns (GetAdminResponse);
+  rpc ListAdmins  (ListAdminsRequest)  returns (ListAdminsResponse);
+
+  // Fandom Approval
+  rpc ApproveFandom  (ApproveFandomRequest)  returns (ApproveFandomResponse);
+  rpc RejectFandom   (RejectFandomRequest)   returns (RejectFandomResponse);
+  rpc ListApprovals  (ListApprovalsRequest)  returns (ListApprovalsResponse);
+
+  // Moderation
+  rpc DeleteUser    (DeleteUserRequest)    returns (DeleteUserResponse);
+  rpc DeleteMessage (DeleteMessageRequest) returns (DeleteMessageResponse);
+  rpc ListActions   (ListActionsRequest)   returns (ListActionsResponse);
+}

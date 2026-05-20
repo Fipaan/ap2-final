@@ -44,9 +44,6 @@ func main() {
 	if err != nil {
 		log.Fatal("postgres connect", zap.Error(err))
 	}
-	if err := pgRepo.RunMigrations(cfg.Postgres.DSN, "migrations"); err != nil {
-		log.Fatal("migrations", zap.Error(err))
-	}
 	log.Info("postgres connected and migrated")
 
 	// ── Redis cache ───────────────────────────────────────────────────────────

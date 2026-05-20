@@ -3,6 +3,7 @@ module github.com/tolik-tachyon/AP2_Final/fandom-service
 go 1.25.5
 
 require (
+	github.com/Fipaan/nob.go v0.2.4
 	github.com/golang-migrate/migrate/v4 v4.19.1
 	github.com/google/uuid v1.6.0
 	github.com/jmoiron/sqlx v1.4.0
@@ -18,6 +19,7 @@ require (
 )
 
 require (
+	github.com/Fipaan/lib.go v0.1.1 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc // indirect
 	github.com/klauspost/compress v1.18.5 // indirect

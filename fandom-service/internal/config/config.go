@@ -46,36 +46,36 @@ type SMTPConfig struct {
 func Load() (*Config, error) {
 	_ = godotenv.Load()
 
-	redisDB, _ := strconv.Atoi(getEnv("REDIS_DB", "0"))
-	smtpPort, _ := strconv.Atoi(getEnv("SMTP_PORT", "587"))
+	redisDB, _ := strconv.Atoi(getEnv("FANDOM_REDIS_DB", "0"))
+	smtpPort, _ := strconv.Atoi(getEnv("FANDOM_SMTP_PORT", "587"))
 
 	cfg := &Config{
 		GRPC: GRPCConfig{
-			Port: getEnv("GRPC_PORT", "50051"),
+			Port: getEnv("FANDOM_GRPC_PORT", "50051"),
 		},
 		Postgres: PostgresConfig{
-			DSN: getEnv("POSTGRES_DSN", ""),
+			DSN: getEnv("FANDOM_POSTGRES_DSN", ""),
 		},
 		Redis: RedisConfig{
-			Addr:     getEnv("REDIS_ADDR", "localhost:6379"),
-			Password: getEnv("REDIS_PASSWORD", ""),
+			Addr:     getEnv("FANDOM_REDIS_ADDR", "localhost:6379"),
+			Password: getEnv("FANDOM_REDIS_PASSWORD", ""),
 			DB:       redisDB,
 		},
 		NATS: NATSConfig{
-			URL: getEnv("NATS_URL", "nats://localhost:4222"),
+			URL: getEnv("FANDOM_NATS_URL", "nats://localhost:4222"),
 		},
 		SMTP: SMTPConfig{
-			Host:     getEnv("SMTP_HOST", "smtp.gmail.com"),
+			Host:     getEnv("FANDOM_SMTP_HOST", "smtp.gmail.com"),
 			Port:     smtpPort,
-			Username: getEnv("SMTP_USERNAME", ""),
-			Password: getEnv("SMTP_PASSWORD", ""),
-			From:     getEnv("SMTP_FROM", ""),
-			BaseURL:  getEnv("BASE_URL", "http://localhost:3000"),
+			Username: getEnv("FANDOM_SMTP_USERNAME", ""),
+			Password: getEnv("FANDOM_SMTP_PASSWORD", ""),
+			From:     getEnv("FANDOM_SMTP_FROM", ""),
+			BaseURL:  getEnv("FANDOM_BASE_URL", "http://localhost:3000"),
 		},
 	}
 
 	if cfg.Postgres.DSN == "" {
-		return nil, fmt.Errorf("POSTGRES_DSN is required")
+		return nil, fmt.Errorf("FANDOM_POSTGRES_DSN is required")
 	}
 	return cfg, nil
 }
