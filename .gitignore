@@ -3,3 +3,5 @@
 nob
 nob.exe
 .gocache/
+.next/
+node_modules/

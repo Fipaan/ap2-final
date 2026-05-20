@@ -1,0 +1,8 @@
+import { NextRequest, NextResponse } from 'next/server'
+
+const FANDOM_URL = process.env.FANDOM_SERVICE_URL!
+
+export async function GET(_: NextRequest, { params }: { params: { id: string } }) {
+  const res = await fetch(`${FANDOM_URL}/groups/${params.id}/members`)
+  return NextResponse.json(await res.json())
+}
